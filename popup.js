@@ -57,7 +57,7 @@ document.addEventListener('DOMContentLoaded', () => {
       activeTabId = tab.id;
       const { hostname, pathname } = new URL(tab.url);
 
-      const isValidDomain = hostname.includes('cloud.veeam.com') || hostname.includes('stage.cloud.veeam.com');
+      const isValidDomain = hostname === 'cloud.veeam.com' || hostname === 'stage.cloud.veeam.com';
 
       if (isValidDomain) {
         // User is on a valid VDC domain, now check if it's the right service
@@ -69,7 +69,7 @@ document.addEventListener('DOMContentLoaded', () => {
           
           // Run all existing initialization logic for the app
           // Determine environment
-          if (hostname.includes('stage.cloud.veeam.com')) {
+          if (hostname === 'stage.cloud.veeam.com') {
             API_BASE_URL = 'https://stage.cloud.veeam.com/api';
             console.log('Staging environment detected.');
           } else {
